@@ -2,21 +2,33 @@
 
 本文件是本仓库的开发规范，所有 AI Agent（Claude Code / Codex 等）和人工开发者都必须遵循。
 
-## 开发流程
+## 项目形态
 
-- 每个需求对应一个 Issue、一个分支（分支名见 Issue 评论）、一个 PR。
-- 测试先行：先把 Issue 中的验收测试用例转成自动化测试（vitest），再写实现，直到全部测试通过。
-- 禁止直接向 main 提交；PR 正文必须包含 `Closes #<issue>`。
-- 提交信息使用中文，格式：`feat(<模块>): <说明> (#<issue>)`。
+纯静态站点（无构建步骤），部署于 GitHub Pages：合并到 main 即自动发布。
+页面是一个模块卡片仪表盘：**每条需求 = `src/modules/` 下一个独立模块文件 = 页面上一张卡片**。
 
-## 技术栈与结构
+## 如何实现一条新需求
 
-- 纯 Node.js（>=22，ESM），不引入 Express 等框架；HTTP 逻辑集中在 `src/server.js`。
-- 路由采用 `routes` Map 注册制：新功能只往 `routes` 里 `set` 新路径，不改动已有 handler。
-- 测试框架 vitest，测试文件与被测文件同目录，命名 `*.test.js`。
+1. 在 `src/modules/` 新建一个模块文件（kebab-case 命名，如 `slow-sql.js`），默认导出：
+   ```js
+   export default {
+     id: "slow-sql",        // 唯一，与文件名一致
+     team: "数据库组",       // 需求所属小组
+     title: "🐢 慢 SQL Top10",
+     html() { return `<p>卡片内容 HTML</p>`; },
+   };
+   ```
+2. 在 `src/modules/registry.js` 中 import 并**追加到 `modules` 数组末尾**——这是唯一允许改动的公共文件，且只能追加，不得修改/删除已有条目。
+3. 模块自包含：逻辑、数据、辅助函数都放在自己的模块文件里；**严禁修改其他模块文件**、`main.js`、`index.html`、`style.css`。
+4. 样式复用 `style.css` 已有的 class（`.metric`、表格等）；确需特殊样式用行内 style。
 
-## 代码规范
+## 测试（vitest，必须）
 
-- 函数命名小驼峰；保持零依赖（devDependencies 仅 vitest）。
-- 每条 Issue 验收用例必须对应至少一个测试，测试名中注明用例编号（如 `TC-01`）。
-- 运行 `npm test` 全部通过后才允许提交。
+- 每条需求新建同名测试文件（如 `src/modules/slow-sql.test.js`）。
+- 每条验收用例对应至少一个测试，测试名注明用例编号（如 `TC-01`）。
+- 可测性：把可计算逻辑抽成具名导出的纯函数来测；`html()` 输出用字符串断言。
+- 提交前 `npm test` 必须全部通过（含已有测试，不得破坏）。
+
+## 提交
+
+- 禁止直接向 main 提交；提交信息中文，格式 `feat(<模块>): <说明> (#<issue>)`。

@@ -1,0 +1,6 @@
+// 模块注册表：每条需求对应 src/modules/ 下一个独立模块文件。
+// 新增模块：import 后【追加到数组末尾】，不修改、不删除已有条目。
+import welcome from "./welcome.js";
+import health from "./health.js";
+
+export const modules = [welcome, health];
