@@ -116,8 +116,9 @@ describe("host-resource-top5 模块（需求 #6 · Issue #5）", () => {
     }
   });
 
-  it("模块已注册且追加在数组末尾，未改动已有条目，模块 id 唯一", () => {
-    expect(modules[modules.length - 1]).toBe(hostResourceTop5);
+  it("模块已注册且未改动已有条目，模块 id 唯一", () => {
+    expect(modules).toContain(hostResourceTop5);
+    expect(modules[3]).toBe(hostResourceTop5);
     const ids = modules.map((m) => m.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(hostResourceTop5.id).toBe("host-resource-top5");
