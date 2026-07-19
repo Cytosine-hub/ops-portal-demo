@@ -5,5 +5,6 @@ import health from "./health.js";
 import networkStatus from "./network-status.js";
 import hostResourceTop5 from "./host-resource-top5.js";
 import systemStatus from "./system-status.js";
+import slowSql from "./slow-sql.js";
 
-export const modules = [welcome, health, networkStatus, hostResourceTop5, systemStatus];
+export const modules = [welcome, health, networkStatus, hostResourceTop5, systemStatus, slowSql];
