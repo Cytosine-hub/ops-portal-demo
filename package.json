@@ -1,0 +1,13 @@
+{
+  "name": "ops-portal-demo",
+  "version": "1.0.0",
+  "description": "运维门户网站 demo（需求门户全链路演示的目标仓库）",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^4.0.0"
+  }
+}
