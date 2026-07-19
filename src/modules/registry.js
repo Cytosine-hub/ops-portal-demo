@@ -2,5 +2,6 @@
 // 新增模块：import 后【追加到数组末尾】，不修改、不删除已有条目。
 import welcome from "./welcome.js";
 import health from "./health.js";
+import networkStatus from "./network-status.js";
 
-export const modules = [welcome, health];
+export const modules = [welcome, health, networkStatus];
