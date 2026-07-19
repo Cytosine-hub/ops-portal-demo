@@ -3,5 +3,6 @@
 import welcome from "./welcome.js";
 import health from "./health.js";
 import networkStatus from "./network-status.js";
+import hostResourceTop5 from "./host-resource-top5.js";
 
-export const modules = [welcome, health, networkStatus];
+export const modules = [welcome, health, networkStatus, hostResourceTop5];

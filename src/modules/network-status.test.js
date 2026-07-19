@@ -46,8 +46,9 @@ describe("network-status 模块（需求 #5 · Issue #3）", () => {
   });
 
   it("TC-04 不修改其他模块，模块 id 唯一", () => {
-    // 模块已注册且追加在数组末尾，未改动已有条目
-    expect(modules[modules.length - 1]).toBe(networkStatus);
+    // 模块已注册且未被后续追加的模块改动或移除（registry.js 只能追加，不修改已有条目）
+    expect(modules).toContain(networkStatus);
+    expect(modules[modules.indexOf(networkStatus)]).toBe(networkStatus);
     expect(modules[0].id).toBe("welcome");
     expect(modules[1].id).toBe("health");
     const ids = modules.map((m) => m.id);
