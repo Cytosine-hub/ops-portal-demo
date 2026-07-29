@@ -16,13 +16,13 @@
    npm install
    ```
 
-2. **启动本地服务**（任意静态文件服务器均可）
+2. **启动本地服务**：用任意静态文件服务器托管仓库根目录即可。
+   请勿使用 `npm start`——`package.json` 中的 `start` 脚本指向静态化改造时
+   已删除的 `src/server.js`，执行会直接报错。
 
    ```bash
-   npx serve . -l 8300
-   # 或：python3 -m http.server 8300
+   python3 -m http.server 8300
+   # 或：npx serve . -l 8300
    ```
 
 3. **访问页面**：浏览器打开 http://localhost:8300
-
-> 注：`package.json` 里的 `npm start` 是静态化改造前的遗留脚本（其入口 `src/server.js` 已随静态化删除），本地启动请用上面的静态服务器命令。
